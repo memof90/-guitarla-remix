@@ -128,3 +128,16 @@ main {
 .footer .copyright {
   text-align: center;
 }
+
+.error, .error-enlace {
+  font-size: 2.4rem;
+  text-align: center;
+  margin-top: 5re;
+}
+
+.error-enlace {
+  text-decoration: none;
+  display: block;
+  color: var(--primary);
+  font-size: 1.8rem;
+}

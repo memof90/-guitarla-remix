@@ -1,6 +1,15 @@
-import type { LinksFunction } from "@remix-run/node";
+import type { LinksFunction, MetaFunction } from "@remix-run/node";
 import { type ReactNode } from "react";
-import { Meta, Links, Outlet, Scripts,LiveReload } from "@remix-run/react";
+import {
+  Meta,
+  Links,
+  Outlet,
+  Scripts,
+  LiveReload,
+  useRouteError,
+  isRouteErrorResponse,
+  Link,
+} from "@remix-run/react";
 import globalStylesheetUrl from "./styles/index.css";
 import Header from "./components/header";
 import Footer from "./components/footer";
@@ -9,13 +18,21 @@ interface Props {
   children?: ReactNode;
 }
 
-export function meta() {
+export const meta: MetaFunction = ({ data }) => {
+  if (!data) {
+    return [
+      { charset: "UTF-8" },
+      { title: "GuitarLA - Guitar not find" },
+      { name: "viewport", content: "width=device-width, initial-scale=1.0" },
+    ];
+  }
+
   return [
     { charset: "UTF-8" },
     { title: "GuitarLA - Remix" },
     { name: "viewport", content: "width=device-width, initial-scale=1.0" },
   ];
-}
+};
 
 export const links: LinksFunction = () => {
   return [
@@ -61,4 +78,22 @@ function Document({ children }: Props) {
       </body>
     </html>
   );
+}
+
+/* Manage Custom Erros */
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+
+  // when true, this is what used to go to `CatchBoundary`
+  if (isRouteErrorResponse(error)) {
+    return (
+      <Document>
+        <p className="error">
+          {error.status} {error.statusText}
+        </p>
+        <Link className="error-enlace" to="/">Maybe return to Home Page</Link>
+      </Document>
+    );
+  }
 }
