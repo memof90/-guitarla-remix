@@ -9,16 +9,17 @@ export interface BlogsDataProps {
 }
 
 export interface BlogsContentProps {
+    [x: string]: any;
     id: number;
     attributes: BlogsAttributesProps;
 }
 
 export interface BlogsAttributesProps {
     tittle: string;
-    content: string;
     image: BlogsImageDataProps;
     url: string;
     publishedAt: string;
+    description: string
 }
 
 export interface BlogsImageDataProps {

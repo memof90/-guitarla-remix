@@ -41,7 +41,7 @@ export const links: LinksFunction = () => {
 
 const Blog = () => {
   const post = useLoaderData<typeof loader>();
-  const { tittle, content, image, publishedAt } = post.data[0]
+  const { tittle, description, image, publishedAt } = post.data[0]
     .attributes as BlogsAttributesProps;
   return (
     <article className="contenedor post">
@@ -53,7 +53,7 @@ const Blog = () => {
       <div className="contenido">
         <h3>{tittle}</h3>
         <p className="fecha">{formaterDate(publishedAt)}</p>
-        <p className="texto">{content}</p>
+        <p className="texto">{description}</p>
       </div>
     </article>
   );

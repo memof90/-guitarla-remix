@@ -3,6 +3,7 @@ export interface Guitars {
 }
   
 export interface GuitarProps {
+  [x: string]: any;
   id: number;
   attributes: AtributtesProps;
 }

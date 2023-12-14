@@ -4,7 +4,8 @@ import { formaterDate } from "~/utils/helpers";
 
 const Blogs = ({ blog }: BlogsDataProps) => {
   const { attributes } = blog;
-  const { tittle, content, image, url, publishedAt } = attributes;
+  const { tittle, description, image, url, publishedAt } = attributes;
+  console.log(attributes)
   return (
     <article className="post">
       <img
@@ -15,7 +16,7 @@ const Blogs = ({ blog }: BlogsDataProps) => {
       <div className="contenido">
         <h3>{tittle}</h3>
         <p className="fecha">{formaterDate(publishedAt)}</p>
-        <p className="resumen">{content}</p>
+        <p className="resumen">{description}</p>
         <Link className="enlace" to={`/post/${url}`}>
           Read Article
         </Link>
