@@ -1,11 +1,9 @@
 import type {
-  LinksFunction,
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/node";
 import { useLoaderData } from "@remix-run/react";
 import { getGuitar } from "~/models/guitars.server";
-import styles from "../styles/guitars.css";
 import type { AtributtesProps } from "../interfaces/guitar.interface";
 
 export async function loader({ params }: LoaderFunctionArgs) {
@@ -28,29 +26,19 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
   ];
 };
 
-export const links: LinksFunction = () => {
-  return [
-    {
-      rel: "stylesheet",
-      href: styles,
-    },
-  ];
-};
-
-
 const Guitars = () => {
   const guitars = useLoaderData<typeof loader>();
   const { name, price, description, image } = guitars.data[0]
     .attributes as AtributtesProps;
   return (
-    <main className="contenedor guitarra">
+    <div className="guitarra">
       <img className="iamgen" src={image.data.attributes.url} alt={name} />
       <div className="contenido">
         <h3>{name}</h3>
         <p className="texto">{description}</p>
         <p className="precio">$ {price}</p>
       </div>
-    </main>
+    </div>
   );
 };
 

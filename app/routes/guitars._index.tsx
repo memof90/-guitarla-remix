@@ -1,7 +1,5 @@
 import { getGuitars } from "~/models/guitars.server";
 import { useLoaderData } from "@remix-run/react";
-import type { LinksFunction } from "@remix-run/node";
-import styles from "../styles/guitars.css";
 import GuitarList from "~/components/guitarsList";
 
 export function meta() {
@@ -11,15 +9,6 @@ export function meta() {
   ];
 }
 
-export const links: LinksFunction = () => {
-  return [
-    {
-      rel: "stylesheet",
-      href: styles,
-    },
-  ];
-};
-
 export async function loader() {
   const guitars = await getGuitars();
   return guitars.data;
@@ -28,11 +17,7 @@ export async function loader() {
 const Store = () => {
   const guitars = useLoaderData<typeof loader>();
 
-  return (
-    <main className="contenedor">
-      <GuitarList guitar={guitars} />
-    </main>
-  );
+  return <GuitarList guitar={guitars} />;
 };
 
 export default Store;

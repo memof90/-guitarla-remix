@@ -12,8 +12,8 @@ const Navegation = () => {
           Us
         </Link>
         <Link
-          to="/store"
-          className={location.pathname === "/store" ? "active" : ""}
+          to="/guitars"
+          className={location.pathname === "/guitars" ? "active" : ""}
         >
           Store
         </Link>
