@@ -5,7 +5,6 @@ import { formaterDate } from "~/utils/helpers";
 const Blogs = ({ blog }: BlogsDataProps) => {
   const { attributes } = blog;
   const { tittle, description, image, url, publishedAt } = attributes;
-  console.log(attributes)
   return (
     <article className="post">
       <img

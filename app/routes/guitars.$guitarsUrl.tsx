@@ -13,7 +13,6 @@ export async function loader({ params }: LoaderFunctionArgs) {
   const guitars = await getGuitar(guitarsUrl);
   // Todo: If not find to guitar show a error
   if (guitars.data.length === 0) {
-    console.log('vacio');
     throw new Response("", {
       status: 404,
       statusText: "Guitar not find",

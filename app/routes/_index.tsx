@@ -4,11 +4,14 @@ import { getBlogs } from "~/models/blogs.server";
 import { getGuitars } from "~/models/guitars.server";
 import stylesGuitars from "../styles/guitars.css";
 import stylesBlogs from "../styles/blogs.css";
+import stylesCourses from "../styles/course.css";
 import type { LinksFunction } from "@remix-run/node";
 import GuitarListBlogs from "~/components/guitarsListBlogs";
+import { getCourse } from "~/models/course.server";
+import Course from "~/components/course";
 
 export async function loader() {
-  const [guitars, blogs] = await Promise.all([getGuitars(), getBlogs()]);
+  const [guitars, blogs, courses] = await Promise.all([getGuitars(), getBlogs(), getCourse()]);
   // Todo: If not find to article show a error
   if (guitars.data.length === 0 && blogs.data.length === 0) {
     throw new Response("", {
@@ -19,6 +22,7 @@ export async function loader() {
   return {
     guitars: guitars.data,
     blogs: guitars.data,
+    courses: courses.data
   };
 }
 
@@ -39,16 +43,21 @@ export const links: LinksFunction = () => {
       rel: "stylesheet",
       href: stylesBlogs,
     },
+    {
+      rel: "stylesheet",
+      href: stylesCourses,
+    },
   ];
 };
 
 const Index = () => {
-  const { guitars, blogs } = useLoaderData<typeof loader>();
+  const { guitars, blogs, courses } = useLoaderData<typeof loader>();
   return (
     <>
       <main className="contenedor">
         <GuitarList guitar={guitars} />
       </main>
+      <Course attributes={courses.attributes}/>
       <section className="contenedor">
         <GuitarListBlogs blog={blogs} />
       </section>
