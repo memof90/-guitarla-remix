@@ -1,5 +1,3 @@
-import type { LinksFunction } from "@remix-run/node";
-import styles from "../styles/blogs.css";
 import { getBlogs } from "~/models/blogs.server";
 import { useLoaderData } from "@remix-run/react";
 import GuitarListBlogs from "~/components/guitarsListBlogs";
@@ -11,15 +9,6 @@ export function meta() {
   ];
 }
 
-export const links: LinksFunction = () => {
-  return [
-    {
-      rel: "stylesheet",
-      href: styles,
-    },
-  ];
-};
-
 export async function loader() {
   const guitars = await getBlogs();
   return guitars.data;
@@ -27,11 +16,8 @@ export async function loader() {
 
 const Blog = () => {
   const blogs = useLoaderData<typeof loader>();
-  return (
-    <main className="contenedor">
-      <GuitarListBlogs blog={blogs} />
-    </main>
-  );
+
+  return <GuitarListBlogs blog={blogs} />;
 };
 
 export default Blog;
