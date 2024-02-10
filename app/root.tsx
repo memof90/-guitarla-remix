@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { LinksFunction, MetaFunction } from "@remix-run/node";
 import { type ReactNode } from "react";
 import {
@@ -13,6 +14,7 @@ import {
 import globalStylesheetUrl from "./styles/index.css";
 import Header from "./components/header";
 import Footer from "./components/footer";
+import type { SelectGuitar } from "./interfaces/guitar.interface";
 
 interface Props {
   children?: ReactNode;
@@ -55,9 +57,51 @@ export const links: LinksFunction = () => {
 };
 
 export default function App() {
+  const [shopingCar, setShopingCar] = useState<SelectGuitar[]>([]);
+
+  const addShopingCar = (selectGuitar: SelectGuitar) => {
+    if (shopingCar.some((guitarState) => guitarState.id === selectGuitar.id)) {
+      // TODO: Iterable to array and identifier the element duplicaited
+      const updateShoppingCar = shopingCar.map((guitarState) => {
+        if (guitarState.id === selectGuitar.id) {
+          // TODO: added Quanity
+          guitarState.quanity = selectGuitar.quanity;
+        }
+        return guitarState
+      });
+      setShopingCar(updateShoppingCar);
+    } else {
+      // TODO: Add new element, add element to shopping car
+      setShopingCar([...shopingCar, selectGuitar]);
+    }
+  };
+
+  const updateQuanityShoppingCar = (guitar: SelectGuitar) => {
+    const shoppingCarUpdate  = shopingCar.map(guitarState => {
+      if (guitarState.id === guitar.id) {
+        guitarState.quanity = guitar.quanity
+      }
+      return guitarState;
+    })
+
+    setShopingCar(shoppingCarUpdate);
+  }
+
+  const removeGuitarToShoppingCar = (id: number) => {
+    const shoppingCarUpdate = shopingCar.filter(guitarStateId => guitarStateId.id !== id);
+    setShopingCar(shoppingCarUpdate);
+  }
+
   return (
     <Document>
-      <Outlet />
+      <Outlet
+        context={{
+          addShopingCar,
+          shopingCar,
+          updateQuanityShoppingCar,
+          removeGuitarToShoppingCar
+        }}
+      />
     </Document>
   );
 }
@@ -92,7 +136,9 @@ export function ErrorBoundary() {
         <p className="error">
           {error.status} {error.statusText}
         </p>
-        <Link className="error-enlace" to="/">Maybe return to Home Page</Link>
+        <Link className="error-enlace" to="/">
+          Maybe return to Home Page
+        </Link>
       </Document>
     );
   }

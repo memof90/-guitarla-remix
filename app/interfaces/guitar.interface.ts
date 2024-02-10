@@ -52,3 +52,18 @@ export interface ThumbnailProps {
     url: string;
     name: string;
 }
+
+export interface AddShopingCar {
+    addShopingCar: (selectGuitar: SelectGuitar) => void;
+    shopingCar: SelectGuitar[];
+    updateQuanityShoppingCar: (guitar: SelectGuitar) => void;
+    removeGuitarToShoppingCar: (id: number) => void
+}
+
+export interface SelectGuitar {
+    id: any;
+    image?: string;
+    name?: string;
+    price?: number;
+    quanity: number;
+}

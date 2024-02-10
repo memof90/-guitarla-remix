@@ -1,4 +1,4 @@
-import { Outlet } from "@remix-run/react";
+import { Outlet, useOutletContext } from "@remix-run/react";
 import type { LinksFunction } from "@remix-run/node";
 import styles from "../styles/guitars.css";
 
@@ -14,7 +14,9 @@ export const links: LinksFunction = () => {
 const Store = () => {
   return (
     <main className="contenedor">
-      <Outlet />
+      <Outlet 
+        context={useOutletContext()}
+      />
     </main>
   );
 };

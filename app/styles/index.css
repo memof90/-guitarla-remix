@@ -65,6 +65,7 @@ main {
 
 .header .navegacion {
   display: flex;
+  align-items: center;
   gap: 2rem;
   margin-top: 5rem;
 }
@@ -88,6 +89,10 @@ main {
 
 .header .navegacion a:hover, .header .active {
   background-color: var(--primary);
+}
+
+.header .navegacion img {
+  width: 3rem;
 }
 
 /* Todo: Footer */
@@ -127,6 +132,10 @@ main {
 
 .footer .copyright {
   text-align: center;
+}
+
+.footer .navegacion a:last-of-type {
+ display: none;
 }
 
 .error, .error-enlace {

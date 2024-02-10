@@ -1,4 +1,5 @@
 import { Link, useLocation } from "@remix-run/react";
+import shoopingCar from '../../public/img/carrito.png';
 
 const Navegation = () => {
   const location = useLocation();
@@ -22,6 +23,11 @@ const Navegation = () => {
           className={location.pathname === "/post" ? "active" : ""}
         >
           Blog
+        </Link>
+        <Link
+          to="/shoppingCar"
+        >
+          <img src={shoopingCar} alt="shoppingCar" />
         </Link>
       </nav>
     </div>
