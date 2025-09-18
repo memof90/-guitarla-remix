@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { LinksFunction, MetaFunction } from "@remix-run/node";
 import { type ReactNode } from "react";
 import {
@@ -57,7 +57,15 @@ export const links: LinksFunction = () => {
 };
 
 export default function App() {
-  const [shopingCar, setShopingCar] = useState<SelectGuitar[]>([]);
+  const shoppingCarLS: SelectGuitar[] = typeof window !== "undefined" ? JSON.parse(localStorage.getItem('shoppingCar') || "") ?? [] : [];
+  const [shopingCar, setShopingCar] = useState<SelectGuitar[]>(shoppingCarLS);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+    if(shopingCar?.length === 0) return;
+    localStorage.setItem('shoppingCar', JSON.stringify(shopingCar))
+    }
+  }, [shopingCar])
 
   const addShopingCar = (selectGuitar: SelectGuitar) => {
     if (shopingCar.some((guitarState) => guitarState.id === selectGuitar.id)) {
